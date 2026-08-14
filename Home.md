@@ -1,5 +1,3 @@
-# RC2_analysis — Wiki Home
-
 Welcome to the RC2_analysis wiki!
 
 RC2_analysis is the preprocessing, sorting and analysis pipeline for Neuropixels 2.0 recordings collected with the RC2 (rollercoaster) setup. The pipeline orchestrates SpikeInterface + Kilosort 4 + Bombcell and provides MATLAB helpers for formatting, QC and visualization.
