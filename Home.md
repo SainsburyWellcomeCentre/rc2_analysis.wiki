@@ -1,107 +1,45 @@
-Skip to content
-Julie-Fabre
-bombcell
-Repository navigation
-Code
-Issues
-8
- (8)
-Pull requests
-1
- (1)
-Agents
-Discussions
-Actions
-Projects
-Wiki
-Security and quality
-Insights
-Home
-juliefabre edited this page on Sep 2, 2025 · 31 revisions
-Welcome to the bombcell 💣 wiki!
+RC2_analysis — Wiki Home
 
-Bombcell is a powerful toolbox designed to evaluate the quality of recorded units and extract essential electrophysiological properties. It is specifically tailored for units recorded with Neuropixel probes (3A, 1.0, and 2.0) using SpikeGLX or OpenEphys and spike-sorted with Kilosort.
+Welcome to the RC2_analysis wiki!
 
-If you find Bombcell useful in your work, we kindly request that you cite:
+RC2_analysis is the preprocessing, sorting and analysis pipeline for Neuropixels 2.0 recordings collected with the RC2 (rollercoaster) setup. The pipeline orchestrates SpikeInterface + Kilosort 4 + Bombcell and provides MATLAB helpers for formatting, QC and visualization.
 
-Julie M.J. Fabre, Enny H. van Beest, Andrew J. Peters, Matteo Carandini, & Kenneth D. Harris. (2023). Bombcell: automated curation and cell classification of spike-sorted electrophysiology data. Zenodo. https://doi.org/10.5281/zenodo.8172821
-🌟 Please star this repository using the top-right star button to support us.
+If you use this pipeline in a publication, please cite the associated paper (Velez‑Fort et al., 202x) and include the repository commit SHA used to produce your results.
 
-If you have any issues or suggestions please create a github issue by going to the "issues" tab and clicking on the green "new issue" button.
+If you find this project useful, please star the repository. If you have issues or suggestions, open a GitHub issue via the repository Issues tab.
 
-Follow us on twitter: basal_gang or bluesky for updates on bombcell.
+Table of contents (clickable)
 
-Table of contents
+[Installation](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Installation)
+[Configuration](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Configuration)
+[Processing workflow](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Processing-workflow)
+[Debug tips](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Debug-tips)
+[Outputs & structure](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Outputs-%26-structure)
+[Bombcell & curation](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Bombcell-%26-curation)
+[UnitMatch (cross-session matching)](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/UnitMatch)
+[Figures & scripts](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Figures-%26-scripts)
+[Troubleshooting](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Troubleshooting)
+[Changelog / Important changes](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Changelog)
+[Contact & Support](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Contact-%26-Support)
+[Clone this wiki locally](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Clone-this-wiki-locally)
+Quick start (2–5 minutes)
 
-Overview
+Clone the repository (choose the branch you work from, e.g. alexia-pipeline): git clone -b alexia-pipeline https://github.com/SainsburyWellcomeCentre/rc2_analysis
+Follow the [Installation](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Installation) page to create the conda environment (Python 3.10), install SpikeInterface, Kilosort 4 and a PyTorch wheel matching your CUDA.
+In MATLAB (run from the repo root):
+run setup_paths to add helper folders to the MATLAB path,
+edit path_config.m to point to your data directories and the Python executable for the SpikeInterface conda env,
+create the controller and run a sort: ctl = RC2Preprocess(); ctl.preprocess_step_1('<probe_id>');
+What belongs here vs README
 
-Quick start guide
-Why use quality metrics?
-Installation
-Recommended pre-processing and data acquisition
-Quality metrics
+Keep the repository README short (project summary, status, links). Put full, step‑by‑step instructions, configuration examples, troubleshooting, and extended explanations in this wiki so they are easier to organize and maintain.
+Support
 
-Overview of quality metrics and options
-Detailed overview of quality metrics
-List of all quality metrics and parameters
-Guide to bombcell's GUI
-Using bombcell with phy
-Ephys properties and classifying cells
+For help, open an issue on the repo. When reporting installation or run-time problems, include:
+OS (Windows/Linux), GPU model and driver / CUDA version
+PyTorch and SpikeInterface versions (or outputs from the verification commands)
+the git commit SHA you are running
+a short description of the problem and any relevant logs or screenshots
+Next actions
 
-Guide to bombcell's ephys properties
-Classifying cell types
-Troubleshooting and other resources
-
-Troubleshooting: common errors
-Example studies that use bombcell
-Other ephys utilities
-Important changes log
-Contact us
-Support and citing
-💣 Any issues? To get support, create a github issue, create a pull request or write a message on the the Neuropixels slack workgroup.
-Pages 22
-Home
-
-Overview
-
-Quick start guide
-Why use quality metrics?
-Installation
-Recommended pre-processing and data acquisition
-Quality metrics
-
-Overview of quality metrics and options
-Detailed overview of quality metrics
-List of all quality metrics and parameters
-Summary output plots
-Guide to bombcell's GUI
-Using bombcell with phy
-Running BombCell and UnitMatch
-Publishing your results
-Ephys properties and classifying cells
-
-Guide to bombcell's ephys properties
-Classifying cell types
-Troubleshooting and other resources
-
-Troubleshooting: common errors
-Example studies that use bombcell
-Important changes log
-Other ephys utilities
-Contact us
-Support and citing
-Clone this wiki locally
-
-	
-Footer
-© 2026 GitHub, Inc.
-Footer navigation
-Terms
-Privacy
-Security
-Status
-Community
-Docs
-Contact
-Manage cookies
-Do not share my personal information
+To migrate the README into the wiki, we can split the README into pages matching the table above (Installation, Configuration, Processing workflow, Debug tips). If you want that, say “Yes — split README” and I will prepare the .md pages ready to paste into the wiki.
