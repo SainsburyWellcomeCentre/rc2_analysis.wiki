@@ -22,7 +22,7 @@ cd rc2_analysis
 
 ## 2. Run the install script
 
-`install_pipeline.sh` (repo root, run from **Git Bash**) automates almost everything:
+`install_pipeline.sh` (repo root, run from **Git Bash as administrator**) automates almost everything:
 
 ```bash
 ./install_pipeline.sh
