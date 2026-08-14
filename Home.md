@@ -22,24 +22,5 @@ Table of contents (clickable)
 - [Contact & Support](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Contact-%26-Support)
 - [Clone this wiki locally](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Clone-this-wiki-locally)
 
-Quick start (2–5 minutes)
-1. Clone the repository (choose the branch you work from, e.g. `alexia-pipeline`):
-   git clone -b alexia-pipeline https://github.com/SainsburyWellcomeCentre/rc2_analysis
-2. Follow the [Installation](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Installation) page to create the conda environment (Python 3.10), install SpikeInterface, Kilosort 4 and a PyTorch wheel matching your CUDA.
-3. In MATLAB (run from the repo root):
-   - run `setup_paths` to add helper folders to the MATLAB path,
-   - edit `path_config.m` to point to your data directories and the Python executable for the SpikeInterface conda env,
-   - create the controller and run a sort: `ctl = RC2Preprocess(); ctl.preprocess_step_1('<probe_id>');`
 
-What belongs here vs README
-- Keep the repository README short (project summary, status, links). Put full, step‑by‑step instructions, configuration examples, troubleshooting, and extended explanations in this wiki so they are easier to organize and maintain.
 
-Support
-- For help, open an issue on the repo. When reporting installation or run-time problems, include:
-  - OS (Windows/Linux), GPU model and driver / CUDA version
-  - PyTorch and SpikeInterface versions (or outputs from the verification commands)
-  - the `git commit` SHA you are running
-  - a short description of the problem and any relevant logs or screenshots
-
-Next actions
-- To migrate the README into the wiki, we can split the README into pages matching the table above (Installation, Configuration, Processing workflow, Debug tips). If you want that, say “Yes — split README” and I will prepare the `.md` pages ready to paste into the wiki.
