@@ -11,6 +11,27 @@ Every step below was verified against the actual code (not just the old README),
   CUDA version(s) it supports on the [NVIDIA table](https://developer.nvidia.com/cuda-gpus) — the
   install script uses this to auto-select a matching CUDA/PyTorch build.
 
+## 0b. Software prerequisites — must already be on the machine
+
+`install_pipeline.sh` automates almost everything (see Step 2), but it is not a bootstrapper —
+these three tools must already be installed and on `PATH` before you run it, or it will fail
+partway through:
+
+| Tool | Why the script needs it | Get it |
+|---|---|---|
+| **Git Bash** | The script is a bash script (`.sh`) — it must be run from Git Bash, not `cmd.exe`, PowerShell, or the Anaconda Prompt | [git-scm.com/downloads](https://git-scm.com/downloads) (includes `git` itself) |
+| **Git** | Used for every clone (`rc2_analysis`, `npy-matlab`, `spikes`, `runningmouse`, `UnitMatch`) | Bundled with Git Bash above |
+| **conda** (Miniconda or Anaconda) | The script *creates* conda environments and installs into them, but does not install conda itself | [docs.conda.io/en/latest/miniconda.html](https://docs.conda.io/en/latest/miniconda.html) |
+
+Everything else — Python itself, CUDA, SpikeInterface, Kilosort 4, PyTorch, `runningmouse`,
+UnitMatchPy, `npy-matlab`/`spikes` — is installed *by* the script; you don't need any of it
+beforehand. MATLAB is the one major exception, and stays fully manual (Step 3).
+
+> [!TIP]
+> After installing Miniconda, make sure a fresh Git Bash window can actually run `conda --version`
+> before starting Step 2 — the Miniconda installer's "Add to PATH" option is often left unchecked,
+> which is exactly the `conda: command not found` case covered in Step 2's tip box below.
+
 ## 1. Clone the repo
 
 ```bash
