@@ -237,8 +237,11 @@ UnitMatch — optional, and independent from sorting:
 >> ctl.match_sessions({probe_id_1, probe_id_2, ...});   % chronological order, N >= 2
 ```
 
-Any session not yet sorted is sorted first. See [Cross-session matching](Cross-session-matching)
-for the standalone mode, options, outputs, and the review GUI.
+Any session not yet sorted is sorted first — **and matched immediately, with no chance to curate
+it**. Curate each session (step 3) before calling this if you want your `keep` edits to count.
+
+See [Cross-session matching](Cross-session-matching) for the standalone mode, options, outputs,
+and the review GUI.
 
 ---
 
