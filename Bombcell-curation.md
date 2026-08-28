@@ -33,13 +33,21 @@ guide). Same idea, same published method — but SI rewrote it against its own m
   `thresholds['noise']['num_positive_peaks']['less']` here.
 - **The threshold structure differs.** Bombcell has one value per parameter; SI uses inclusive
   interval bounds (`{'greater': ..., 'less': ...}`), either side optional, `None` to disable it.
-- **Two metrics are computed differently** — see [Two metrics worth knowing in
-  detail](#two-metrics-worth-knowing-in-detail).
+- **Three metrics are computed differently** — see [Three metrics worth knowing in
+  detail](#three-metrics-worth-knowing-in-detail).
 
-Use the [Bombcell wiki](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics)
-for *why a metric matters physiologically* — it explains each one better than we could restate
-here. Use **this page** for what it's called and how to change it. The table below maps between
-the two.
+**Where to look things up.** Three sources, three questions:
+
+- [Bombcell wiki](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics)
+  — *why* a metric matters physiologically. It explains each one better than we could restate here.
+- [SpikeInterface metrics reference](https://spikeinterface.readthedocs.io/en/stable/modules/metrics.html)
+  — *how* the metric that actually runs is computed, one page per metric, with formulas and
+  source references.
+- **This page** — what it's called here, what value the pipeline applies, and where the two
+  implementations diverge. The table below maps between all three.
+
+None of them can tell you the right threshold for your data — that comes from your own
+distributions, see [Reading the diagnostic plots](#reading-the-diagnostic-plots).
 
 ---
 
