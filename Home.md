@@ -10,7 +10,7 @@ Table of contents (clickable)
 - [Installation](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Installation)
 - [Configuration](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Configuration)
 - [Usage](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Usage)
-
-
+- [Bombcell curation](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Bombcell curation)
+- [Cross session matching](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Cross session matching)
 
 
