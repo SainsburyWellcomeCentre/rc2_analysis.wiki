@@ -71,28 +71,15 @@ Nothing to run here: step 2 already labelled every unit with Bombcell
 
 - `clusters_to_check.csv` — one row per cluster (`cluster_id`, `bombcell_group`,
   `is_non_somatic`, `keep_pipeline`, `keep`)
-- `selected_clusters.txt` — the units kept, derived from the automated `keep` decision if `keep_pipeline` is edited
-  (Bombcell `good`, somatic)
+- `selected_clusters.txt` — the units kept, derived from the `keep` column (Bombcell `good`,
+  somatic)
 
-**Trust that only once you've checked the thresholds fit your data.** Bombcell's defaults were
-calibrated on cortical/hippocampal recordings, and a region with atypical waveforms (cerebellum in
-particular) can have a whole class of real units labelled as noise. The 18 adjustable thresholds,
-what each one means, and where to edit them in
-[lib/np2/sorting/spikeGLX_pipeline_np2.py](lib/np2/sorting/spikeGLX_pipeline_np2.py) are on the
-[Bombcell curation](Bombcell-curation) page.
-
-Start there, using the plots in `<ks4_dir>\bombcell\` to see how the thresholds landed on *your*
-recording:
-
-- `metric_histograms.png` — one panel per metric, with the threshold drawn on it. Shows whether a
-  cut falls in an empty gap (fine) or slices through the middle of the distribution (suspicious).
-- `noise_units_upset.png`, `mua_units_upset.png`, `non_somatic_units_upset.png` — which metrics
-  actually caused the rejections in each category, and which combinations co-occur. If one metric
-  is responsible for nearly everything, that's the one to reconsider.
-- `waveform_classification.png` — the mean waveforms behind each label, so you can see what
-  Bombcell called noise.
-
-Only look at individual clusters once these look right.
+**Check the thresholds fit your data before trusting those labels.** Bombcell's defaults were
+calibrated on cortical/hippocampal recordings; a region with atypical waveforms (cerebellum in
+particular) can have a whole class of real units labelled as noise. Start from the diagnostic
+plots in `<ks4_dir>\bombcell\` — `metric_histograms.png`, the three `*_upset.png`, and
+`waveform_classification.png`. How to read them, the 18 adjustable thresholds, and where to edit
+them are on the [Bombcell curation](Bombcell-curation) page.
 
 After changing a threshold, re-run just the labelling (no re-sorting):
 
@@ -100,7 +87,7 @@ After changing a threshold, re-run just the labelling (no re-sorting):
 >> ctl.run_from_step(<probe_id>, 'bombcell');
 ```
 
-**Then, if a few individual clusters still disagree**, inspect them and override by hand.
+**Only then, if a few individual clusters still disagree**, inspect and override them by hand.
 
 a. Open the results in **Phy**:
 
@@ -123,12 +110,6 @@ out), then regenerate `selected_clusters.txt` from your edits:
 ```matlab
 >> ctl.create_selected_clusters_txt(<probe_id>);
 ```
-
-> [!NOTE]
-> `keep_pipeline` always holds the original, untouched automated decision — a reference to check
-> what you changed (`sum(tbl.keep ~= tbl.keep_pipeline)` in MATLAB), never edit it by hand. Only
-> `keep` is read by `create_selected_clusters_txt`.
-
 
 ### 4. Check the trigger
 
