@@ -9,6 +9,7 @@ If you find this project useful, please star the repository. If you have issues 
 Table of contents (clickable)
 - [Installation](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Installation)
 - [Configuration](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Configuration)
+- [Usage](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Usage)
 
 
 
