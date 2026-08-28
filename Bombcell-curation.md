@@ -1,4 +1,4 @@
-# Bombcell curation — thresholds and tuning
+# Automatic curation — thresholds and tuning
 
 Bombcell labels every unit automatically during sorting (good / mua / noise / non-soma). The
 defaults work for most recordings — see [Running the pipeline](Usage) step 3 for the normal flow.
