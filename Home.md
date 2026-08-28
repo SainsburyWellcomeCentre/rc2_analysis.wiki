@@ -8,17 +8,7 @@ If you find this project useful, please star the repository. If you have issues 
 
 Table of contents (clickable)
 - [Installation](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Installation)
-- [Configuration](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Configuration)
-- [Processing workflow](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Processing-workflow)
-- [Debug tips](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Debug-tips)
-- [Outputs & structure](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Outputs-%26-structure)
-- [Bombcell & curation](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Bombcell-%26-curation)
-- [UnitMatch (cross-session matching)](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/UnitMatch)
-- [Figures & scripts](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Figures-%26-scripts)
-- [Troubleshooting](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Troubleshooting)
-- [Changelog / Important changes](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Changelog)
-- [Contact & Support](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Contact-%26-Support)
-- [Clone this wiki locally](https://github.com/SainsburyWellcomeCentre/rc2_analysis/wiki/Clone-this-wiki-locally)
+
 
 
 
