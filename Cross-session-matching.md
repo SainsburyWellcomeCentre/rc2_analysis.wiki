@@ -3,7 +3,7 @@
 Track the same units across several recordings of one animal, for chronic experiments. Optional
 and independent from sorting.
 
-This pipeline uses [UnitMatchPy](https://github.com/EnnyvanBeest/UnitMatch)'s official
+This pipeline uses UnitMatchPy's official
 SpikeInterface integration. See the [UnitMatch repo](https://github.com/EnnyvanBeest/UnitMatch)
 for the method itself; this page covers how it is wired in here.
 
