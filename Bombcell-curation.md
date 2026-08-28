@@ -35,8 +35,6 @@ guide). Same idea, same published method — but SI rewrote it against its own m
   interval bounds (`{'greater': ..., 'less': ...}`), either side optional, `None` to disable it.
 - **Two metrics are computed differently** — see [Two metrics worth knowing in
   detail](#two-metrics-worth-knowing-in-detail).
-- **There is no GUI.** The standalone package ships an interactive curation GUI; SI's version
-  exposes only the programmatic `thresholds=` interface. The plots below are the substitute.
 
 Use the [Bombcell wiki](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics)
 for *why a metric matters physiologically* — it explains each one better than we could restate
