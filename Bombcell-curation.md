@@ -116,6 +116,13 @@ A unit fails the category if it fails *any one* of its metrics.
 [their wiki](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics),
 for the physiological explanation.
 
+> [!TIP]
+> **Where Bombcell's own docs say to tune.** They single out two metrics: `amplitude_median`
+> ("strongly recommend adjusting... rather than relying on default values") and `snr` — both are
+> proxies for isolation quality whose right cut-off shifts with region, depth and probe. They also
+> flag `num_positive_peaks` / `num_negative_peaks` for regions with atypical waveforms
+> (cerebellum). The rest are left at their defaults unless your plots say otherwise.
+
 | Category | Metric (here) | Plot label | Default | Bombcell name | Meaning |
 |---|---|---|---|---|---|
 | noise | `num_positive_peaks` | `# peaks` | `less: 2` | `nPeaks` / `maxNPeaks` | passes with 0-1 positive peaks; 2+ → noise |
@@ -125,7 +132,7 @@ for the physiological explanation.
 | noise | `peak_after_to_trough_ratio` | `peak₂/trough` | `less: 0.8` | `maxScndPeakToTroughRatio` | rebound peak must not be too large vs. the trough |
 | noise | `exp_decay` | `spatial decay` | `greater: 0.01, less: 0.1` | `spDecay` / `spatialDecaySlope` | waveform decay across channels must be in this window |
 | mua | `amplitude_median` | `amplitude` | `greater: 30` (µV) | `rawAmplitude` / `minAmplitude` — Bombcell defaults to **40**, different estimator ([see below](#three-metrics-worth-knowing-in-detail)) | minimum median spike amplitude |
-| mua | `snr` | `SNR` | **`greater: 4.5`** *(SI default: 5)* | `signalToNoiseRatio` / `minSNR` | minimum signal-to-noise ratio |
+| mua | `snr` | `SNR` | **`greater: 5`** *(SI default: 5)* | `signalToNoiseRatio` / `minSNR` | minimum signal-to-noise ratio |
 | mua | `amplitude_cutoff` | `spikes missing` | `less: 0.2` | `percentageSpikesMissing_symmetric` ([see below](#three-metrics-worth-knowing-in-detail)) | estimated fraction of missed sub-threshold spikes |
 | mua | `num_spikes` | `# spikes` | `greater: 300` | `nSpikes` / `minNumSpikes` | minimum spike count over the recording |
 | mua | `rp_contamination` | `frac. RPVs` | **`less: 0.15`** *(SI default: 0.1)* | `fractionRPVs_estimatedTauR` ([see below](#three-metrics-worth-knowing-in-detail)) | refractory-period violation rate |
