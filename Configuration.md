@@ -1,4 +1,4 @@
-Reference page — what each setting means, not a setup checklist.
+# Reference page 
 
 - **`path_config.m`** is written entirely by the install script. Nothing to fill in by hand: use
   this page when you need to check a path, move data to another drive, or understand what the
