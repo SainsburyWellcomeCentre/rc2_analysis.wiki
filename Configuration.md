@@ -1,8 +1,12 @@
 # Configuration
 
-Two files to set up: `path_config.m` (paths) and the experiment list CSV (one row per session).
-The install script writes `path_config.m` for you — this page explains what each entry means.
+Reference page — what each setting means, not a setup checklist.
 
+- **`path_config.m`** is written entirely by the install script. Nothing to fill in by hand: use
+  this page when you need to check a path, move data to another drive, or understand what the
+  pipeline is reading.
+- **The experiment list CSV** is the one thing you do maintain yourself — the script only creates
+  it with the right header. You add a row every time you record a new session.
 ---
 
 ## path_config.m
