@@ -42,7 +42,10 @@ On every plot, colour means the same thing: **green** = passes, no effect on the
 
 ### 1. `metric_histograms.png`
 
-One panel per metric: the distribution across your units, with the threshold drawn on it.
+One panel per metric: the distribution across your units, with the threshold drawn on it. A
+coloured bar under each panel marks the accept/reject regions — **green** = passes, no effect on
+the label; **red / orange / blue** = fails, pushing the unit towards noise / mua / non-soma
+respectively; **grey** = metric computed but not used in labelling.
 
 **What to look for.** A threshold falling in an empty gap between two modes is doing its job. One
 slicing through the middle of a dense, single-peaked distribution is arbitrary — small changes
@@ -50,6 +53,7 @@ would move many units. If nearly all units sit on one side, that metric isn't di
 anything on your data.
 
 Use the **Plot label** column of the table below to find the panel matching a threshold.
+
 
 ### 2. The upset plots
 
@@ -86,24 +90,6 @@ Then re-run just the labelling — no re-sorting, no SortingAnalyzer rebuild:
 ```matlab
 >> ctl.run_from_step(<probe_id>, 'bombcell');
 ```
-
----
-
-## Known case — cerebellum (Purkinje cells)
-
-Purkinje cells fire two waveform types from the same neuron: simple spikes (normal bi/triphasic)
-and complex spikes (one large initial spike followed by several smaller "spikelets", ~600 Hz,
-variable in number). Complex spikes routinely have 2+ positive peaks and fail the default
-`num_positive_peaks` noise threshold, even though they are a real and scientifically important
-signal (cerebellar error coding), not noise. Kilosort may even split simple and complex spikes
-from one cell into two clusters, because the waveforms differ so much.
-
-If cerebellar clusters show this large-spike-plus-spikelets shape with a low (~1 Hz) firing rate,
-they are likely mislabelled complex spikes. Relax `num_positive_peaks`, or review those units
-manually rather than trusting the automatic "noise" label.
-
-Bombcell's own wiki flags the same case under
-[Number of waveform peaks](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#number-of-waveform-peaks).
 
 ---
 
@@ -204,27 +190,22 @@ quality isn't lost just because it was flagged axonal/dendritic.
 units from `keep` by default**. Hand-edit `keep` to include a specific one, e.g. for axonal signal
 analyses.
 
-## Changing thresholds from Python directly
+---
 
-If you're working outside the pipeline:
+## Known case — cerebellum (Purkinje cells)
 
-```python
-from spikeinterface.curation import bombcell_get_default_thresholds
-import spikeinterface.curation as sc
+Purkinje cells fire two waveform types from the same neuron: simple spikes (normal bi/triphasic)
+and complex spikes (one large initial spike followed by several smaller "spikelets", ~600 Hz,
+variable in number). Complex spikes routinely have 2+ positive peaks and fail the default
+`num_positive_peaks` noise threshold, even though they are a real and scientifically important
+signal (cerebellar error coding), not noise. Kilosort may even split simple and complex spikes
+from one cell into two clusters, because the waveforms differ so much.
 
-thresholds = bombcell_get_default_thresholds()
-thresholds['noise']['num_positive_peaks']['less'] = 4  # allow complex-spike-like waveforms
+If cerebellar clusters show this large-spike-plus-spikelets shape with a low (~1 Hz) firing rate,
+they are likely mislabelled complex spikes. Relax `num_positive_peaks`, or review those units
+manually rather than trusting the automatic "noise" label.
 
-labels_df = sc.bombcell_label_units(
-    analyzer, thresholds=thresholds, split_non_somatic_good_mua=True,
-)
-```
+Bombcell's own wiki flags the same case under
+[Number of waveform peaks](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#number-of-waveform-peaks).
 
-## What UnitRefine would add
 
-SpikeInterface's guide recommends running **both** Bombcell and
-[UnitRefine](https://spikeinterface.readthedocs.io/en/stable/how_to/auto_label_units.html#unitrefine)
-as complementary methods. Bombcell applies fixed, documented thresholds to individual metrics
-(what this pipeline does); UnitRefine uses a classifier pre-trained on hand-curated data, catching
-patterns no single fixed threshold would — at the cost of being less transparent about *why* a
-unit got its label. This pipeline does not currently run UnitRefine.
