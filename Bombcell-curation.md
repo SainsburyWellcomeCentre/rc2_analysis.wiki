@@ -18,7 +18,6 @@ those units by hand ([Bombcell wiki](https://github.com/Julie-Fabre/bombcell/wik
 Nothing there is specific to the cerebellum — any region whose waveforms differ from the
 calibration set fails the same silent way.
 
-
 ---
 
 ## Which Bombcell is this?
@@ -55,10 +54,6 @@ distributions, see [Reading the diagnostic plots](#reading-the-diagnostic-plots)
 
 Written to `<ks4_dir>\bombcell\` on every sorting run. Read them in this order.
 
-On every plot, colour means the same thing: **green** = passes, no effect on the label;
-**red / orange / blue** = fails, pushing the unit towards noise / mua / non-soma respectively;
-**grey** = computed but not used in labelling.
-
 ### 1. `metric_histograms.png`
 
 One panel per metric: the distribution across your units, with the threshold drawn on it. A
@@ -72,7 +67,6 @@ would move many units. If nearly all units sit on one side, that metric isn't di
 anything on your data.
 
 Use the **Plot label** column of the table below to find the panel matching a threshold.
-
 
 ### 2. The upset plots
 
@@ -94,14 +88,14 @@ Mean waveforms grouped by the label they received.
 **What to look for.** Noise units should look irregular and non-stereotypical; good units clean
 and consistent; non-somatic units often positive-going or with unusual peak patterns. Real units
 sitting in the noise panel is the clearest sign a threshold needs moving — and the fastest way to
-spot the cerebellar case below.
+spot the cerebellar case above.
 
 ---
 
 ## Where to edit the thresholds
 
 In the `bombcell_thresholds` dictionary, in the **"User input"** section near the top of
-[lib/np2/sorting/spikeGLX_pipeline_np2.py](lib/np2/sorting/spikeGLX_pipeline_np2.py). 
+[lib/np2/sorting/spikeGLX_pipeline_np2.py](lib/np2/sorting/spikeGLX_pipeline_np2.py).
 
 Then re-run just the labelling — no re-sorting, no SortingAnalyzer rebuild:
 
@@ -117,8 +111,9 @@ Then re-run just the labelling — no re-sorting, no SortingAnalyzer rebuild:
 `greater <= value <= less`, either bound optional. Set a bound to `None` to disable that side.
 A unit fails the category if it fails *any one* of its metrics.
 
-**Plot label** is how the metric appears in `metric_histograms.png`. **Bombcell name** is the
-equivalent in [their wiki](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics),
+**Default** is what this pipeline applies. **Plot label** is how the metric appears in
+`metric_histograms.png`. **Bombcell name** is the equivalent in
+[their wiki](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics),
 for the physiological explanation.
 
 | Category | Metric (here) | Plot label | Default | Bombcell name | Meaning |
@@ -129,11 +124,11 @@ for the physiological explanation.
 | noise | `waveform_baseline_flatness` | `baseline flatness` | `less: 0.5` | `waveformBaselineFlatness` | baseline around the spike must be reasonably flat |
 | noise | `peak_after_to_trough_ratio` | `peak₂/trough` | `less: 0.8` | `maxScndPeakToTroughRatio` | rebound peak must not be too large vs. the trough |
 | noise | `exp_decay` | `spatial decay` | `greater: 0.01, less: 0.1` | `spDecay` / `spatialDecaySlope` | waveform decay across channels must be in this window |
-| mua | `amplitude_median` | `amplitude` | `greater: 30` (µV) | `rawAmplitude` / `minAmplitude` | minimum median spike amplitude |
-| mua | `snr` | `SNR` | `greater: 5` | `signalToNoiseRatio` / `minSNR` | minimum signal-to-noise ratio |
-| mua | `amplitude_cutoff` | `spikes missing` | `less: 0.2` | `percentageSpikesMissing_symmetric` — [see below](#two-metrics-worth-knowing-in-detail) | estimated fraction of missed sub-threshold spikes |
+| mua | `amplitude_median` | `amplitude` | `greater: 30` (µV) | `rawAmplitude` / `minAmplitude` — Bombcell defaults to **40**, different estimator ([see below](#three-metrics-worth-knowing-in-detail)) | minimum median spike amplitude |
+| mua | `snr` | `SNR` | **`greater: 4.5`** *(SI default: 5)* | `signalToNoiseRatio` / `minSNR` | minimum signal-to-noise ratio |
+| mua | `amplitude_cutoff` | `spikes missing` | `less: 0.2` | `percentageSpikesMissing_symmetric` ([see below](#three-metrics-worth-knowing-in-detail)) | estimated fraction of missed sub-threshold spikes |
 | mua | `num_spikes` | `# spikes` | `greater: 300` | `nSpikes` / `minNumSpikes` | minimum spike count over the recording |
-| mua | `rp_contamination` | `frac. RPVs` | `less: 0.1` | `fractionRPVs_estimatedTauR` — [see below](#two-metrics-worth-knowing-in-detail) | refractory-period violation rate |
+| mua | `rp_contamination` | `frac. RPVs` | **`less: 0.15`** *(SI default: 0.1)* | `fractionRPVs_estimatedTauR` ([see below](#three-metrics-worth-knowing-in-detail)) | refractory-period violation rate |
 | mua | `presence_ratio` | `presence ratio` | `greater: 0.7` | `presenceRatio` | unit must be present through most of the recording |
 | mua | `drift_ptp` | `maximum drift` | `less: 100` (µm) | `maxDriftEstimate` | peak-to-peak drift must be limited |
 | non-somatic | `peak_before_to_trough_ratio` | `peak₁/trough` | `less: 3` | `troughToPeak2Ratio` | detects axonal/dendritic waveform shape |
@@ -142,10 +137,18 @@ for the physiological explanation.
 | non-somatic | `peak_before_to_peak_after_ratio` | `peak₁/peak₂` | `less: 3` | `peak1ToPeak2Ratio` | detects axonal/dendritic waveform shape |
 | non-somatic | `main_peak_to_trough_ratio` | `peak_main/trough` | `less: 0.8` | `mainPeakToTroughRatio` | large positive peak vs. trough flags non-somatic origin |
 
+> [!NOTE]
+> Two thresholds are relaxed from SpikeInterface's defaults in this pipeline: `snr` (5 → 4.5) and
+> `rp_contamination` (0.1 → 0.15). The units recovered by the relaxation were spot-checked in Phy
+> (ISI view) before settling on these values — see the comment above `bombcell_thresholds` in
+> [spikeGLX_pipeline_np2.py](lib/np2/sorting/spikeGLX_pipeline_np2.py) and
+> [lib/np2/sorting/README.txt](lib/np2/sorting/README.txt), "Adjusting Bombcell thresholds".
+
 ## Computed but not adjustable
 
-Bombcell also plots these three (in grey). Confirmed against Bombcell's own `classification.py`:
-none of them ever affects the label — there is no threshold to set.
+Bombcell also computes and plots these three — their histogram panels carry a grey bar, since
+there is no threshold to set. Confirmed against Bombcell's own `classification.py`: none of them
+ever affects the label.
 
 | Metric | Plot label | Meaning |
 |---|---|---|
@@ -155,10 +158,22 @@ none of them ever affects the label — there is no threshold to set.
 
 ---
 
-## Two metrics worth knowing in detail
+## Three metrics worth knowing in detail
 
-Most metrics carry over from Bombcell unchanged. These two are computed by SpikeInterface's own
+Most metrics carry over from Bombcell unchanged. These three are computed by SpikeInterface's own
 estimators, so their behaviour differs from what Bombcell's wiki describes.
+
+### `amplitude_median` — spike amplitude
+
+SI takes the **median of every detected spike amplitude** for the unit (ported from IBL). Bombcell
+natively averages a sample of raw waveforms pulled straight from the binary file (`rawAmplitude`,
+over `nRawSpikesToExtract` spikes). Same physical quantity, different estimators — so the numbers
+don't transpose between the two, and neither do thresholds quoted in papers using native Bombcell.
+The defaults differ accordingly: **30 µV here, 40 µV in Bombcell.**
+
+Amplitude is a proxy for isolation quality, not a measure of it: units closer to the probe tend to
+be better isolated, but the right cut-off shifts with region, depth and probe. Both projects say
+the same thing — tune this one per dataset rather than trusting any default.
 
 ### `rp_contamination` — refractory-period violations
 
@@ -210,20 +225,27 @@ analyses.
 
 ---
 
-## Known case — cerebellum (Purkinje cells)
+## Changing thresholds from Python directly
 
-Purkinje cells fire two waveform types from the same neuron: simple spikes (normal bi/triphasic)
-and complex spikes (one large initial spike followed by several smaller "spikelets", ~600 Hz,
-variable in number). Complex spikes routinely have 2+ positive peaks and fail the default
-`num_positive_peaks` noise threshold, even though they are a real and scientifically important
-signal (cerebellar error coding), not noise. Kilosort may even split simple and complex spikes
-from one cell into two clusters, because the waveforms differ so much.
+If you're working outside the pipeline:
 
-If cerebellar clusters show this large-spike-plus-spikelets shape with a low (~1 Hz) firing rate,
-they are likely mislabelled complex spikes. Relax `num_positive_peaks`, or review those units
-manually rather than trusting the automatic "noise" label.
+```python
+from spikeinterface.curation import bombcell_get_default_thresholds
+import spikeinterface.curation as sc
 
-Bombcell's own wiki flags the same case under
-[Number of waveform peaks](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#number-of-waveform-peaks).
+thresholds = bombcell_get_default_thresholds()
+thresholds['noise']['num_positive_peaks']['less'] = 4  # allow complex-spike-like waveforms
 
+labels_df = sc.bombcell_label_units(
+    analyzer, thresholds=thresholds, split_non_somatic_good_mua=True,
+)
+```
 
+## What UnitRefine would add
+
+SpikeInterface's guide recommends running **both** Bombcell and
+[UnitRefine](https://spikeinterface.readthedocs.io/en/stable/how_to/auto_label_units.html#unitrefine)
+as complementary methods. Bombcell applies fixed, documented thresholds to individual metrics
+(what this pipeline does); UnitRefine uses a classifier pre-trained on hand-curated data, catching
+patterns no single fixed threshold would — at the cost of being less transparent about *why* a
+unit got its label. This pipeline does not currently run UnitRefine.
