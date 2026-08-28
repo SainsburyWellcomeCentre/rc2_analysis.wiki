@@ -34,13 +34,3 @@ are for when the defaults don't fit your data:
 - **[Cross-session matching](Cross-session-matching)** — optional. Track the same units across
   several sessions of one animal with UnitMatch, for chronic recordings.
 
----
-
-## Citing and contributing
-
-If you use this pipeline in a publication, please cite the associated paper (Velez-Fort et al.,
-202x) and include the repository commit SHA used to produce your results — the pipeline records it
-automatically alongside every saved dataset and figure.
-
-If you find this project useful, star the repository. For problems or suggestions, open an issue
-via the repository's Issues tab.
