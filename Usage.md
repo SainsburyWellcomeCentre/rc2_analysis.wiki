@@ -231,25 +231,14 @@ See `help RC2Preprocess.run_sorting_from_step` for its `start_step` options.
 ## Optional: cross-session unit tracking
 
 For chronic recordings, track the same units across several sessions of one animal with
-**UnitMatch**. This is optional and independent from sorting — any session not yet sorted is
-sorted first:
+UnitMatch — optional, and independent from sorting:
 
 ```matlab
 >> ctl.match_sessions({probe_id_1, probe_id_2, ...});   % chronological order, N >= 2
 ```
 
-Each session's SortingAnalyzer for matching is built on its `bandpass_only.ap/` recording (not
-the destriped one used for sorting), since destriping removes the cross-channel spatial footprint
-UnitMatch matches on. Results are saved next to the first session by default (`MatchTable.csv`,
-`MatchingOverview.png`, ...). Full options and outputs are documented in
-[lib/np2/matching/README.txt](lib/np2/matching/README.txt).
-
-> [!TIP]
-> Before matching, check each session's `ks4_motion.png` (in its `imec0_ks4/`) to see how much
-> probe drift Kilosort4 corrected for within that session — UnitMatch does its own, separate
-> drift correction *between* sessions, so this is only relevant if you're deciding whether to
-> re-sort with `nblocks=0`. See
-> [lib/np2/sorting/README.txt, "KILOSORT4 DRIFT CORRECTION AND CROSS-SESSION MATCHING"](lib/np2/sorting/README.txt).
+Any session not yet sorted is sorted first. See [Cross-session matching](Cross-session-matching)
+for the standalone mode, options, outputs, and the review GUI.
 
 ---
 
