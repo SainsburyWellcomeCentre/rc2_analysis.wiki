@@ -223,29 +223,4 @@ quality isn't lost just because it was flagged axonal/dendritic.
 units from `keep` by default**. Hand-edit `keep` to include a specific one, e.g. for axonal signal
 analyses.
 
----
 
-## Changing thresholds from Python directly
-
-If you're working outside the pipeline:
-
-```python
-from spikeinterface.curation import bombcell_get_default_thresholds
-import spikeinterface.curation as sc
-
-thresholds = bombcell_get_default_thresholds()
-thresholds['noise']['num_positive_peaks']['less'] = 4  # allow complex-spike-like waveforms
-
-labels_df = sc.bombcell_label_units(
-    analyzer, thresholds=thresholds, split_non_somatic_good_mua=True,
-)
-```
-
-## What UnitRefine would add
-
-SpikeInterface's guide recommends running **both** Bombcell and
-[UnitRefine](https://spikeinterface.readthedocs.io/en/stable/how_to/auto_label_units.html#unitrefine)
-as complementary methods. Bombcell applies fixed, documented thresholds to individual metrics
-(what this pipeline does); UnitRefine uses a classifier pre-trained on hand-curated data, catching
-patterns no single fixed threshold would — at the cost of being less transparent about *why* a
-unit got its label. This pipeline does not currently run UnitRefine.
