@@ -66,19 +66,41 @@ for the full output description.
 
 ### 3. Check the clusters
 
-Bombcell already labels every unit (good / mua / noise / non-soma) in `cluster_groups.csv`.
-Curation is fully automated by default — no manual step is required to get a usable
-`selected_clusters.txt`:
+Nothing to run here: step 2 already labelled every unit with Bombcell
+(good / mua / noise / non-soma) and wrote both files into `<ks4_dir>`:
+
+- `clusters_to_check.csv` — one row per cluster (`cluster_id`, `bombcell_group`,
+  `is_non_somatic`, `keep_pipeline`, `keep`)
+- `selected_clusters.txt` — the units kept, derived from the automated `keep` decision if `keep_pipeline` is edited
+  (Bombcell `good`, somatic)
+
+**Trust that only once you've checked the thresholds fit your data.** Bombcell's defaults were
+calibrated on cortical/hippocampal recordings, and a region with atypical waveforms (cerebellum in
+particular) can have a whole class of real units labelled as noise. The 18 adjustable thresholds,
+what each one means, and where to edit them in
+[lib/np2/sorting/spikeGLX_pipeline_np2.py](lib/np2/sorting/spikeGLX_pipeline_np2.py) are on the
+[Bombcell curation](Bombcell-curation) page.
+
+Start there, using the plots in `<ks4_dir>\bombcell\` to see how the thresholds landed on *your*
+recording:
+
+- `metric_histograms.png` — one panel per metric, with the threshold drawn on it. Shows whether a
+  cut falls in an empty gap (fine) or slices through the middle of the distribution (suspicious).
+- `noise_units_upset.png`, `mua_units_upset.png`, `non_somatic_units_upset.png` — which metrics
+  actually caused the rejections in each category, and which combinations co-occur. If one metric
+  is responsible for nearly everything, that's the one to reconsider.
+- `waveform_classification.png` — the mean waveforms behind each label, so you can see what
+  Bombcell called noise.
+
+Only look at individual clusters once these look right.
+
+After changing a threshold, re-run just the labelling (no re-sorting):
 
 ```matlab
->> ctl.create_check_clusters_csv(<probe_id>);
+>> ctl.run_from_step(<probe_id>, 'bombcell');
 ```
 
-This writes `clusters_to_check.csv` in `<ks4_dir>` (one row per cluster: `cluster_id`,
-`bombcell_group`, `is_non_somatic`, `keep_pipeline`, `keep`), and immediately generates
-`selected_clusters.txt` from the automated `keep` decision (Bombcell `good`, somatic).
-
-**Manual override (optional).** Inspect clusters if you want to double check the automated call:
+**Then, if a few individual clusters still disagree**, inspect them and override by hand.
 
 a. Open the results in **Phy**:
 
@@ -95,24 +117,18 @@ b. Or plot cluster information in MATLAB:
 >> cluster_info.plot(<cluster_id>);   % <cluster_id> is an integer, not a string
 ```
 
-Then hand-edit the **`keep`** column of `clusters_to_check.csv` (`1` to force a cluster in, `0` to
-force it out) and re-run:
+Edit the **`keep`** column of `clusters_to_check.csv` (`1` to force a cluster in, `0` to force it
+out), then regenerate `selected_clusters.txt` from your edits:
 
 ```matlab
 >> ctl.create_selected_clusters_txt(<probe_id>);
 ```
 
-to regenerate `selected_clusters.txt` from your edits.
-
 > [!NOTE]
-> `keep_pipeline` sits next to `keep` and always holds the original, untouched automated
-> decision — it is only ever used as a reference to check what you changed later never edit it by > > hand. 
+> `keep_pipeline` always holds the original, untouched automated decision — a reference to check
+> what you changed (`sum(tbl.keep ~= tbl.keep_pipeline)` in MATLAB), never edit it by hand. Only
+> `keep` is read by `create_selected_clusters_txt`.
 
-
-> [!TIP]
-> If clusters in a specific brain region look systematically mislabelled (e.g. cerebellar Purkinje
-> complex spikes flagged as noise), the thresholds can be tuned — see
-> [Bombcell curation](Bombcell-curation).
 
 ### 4. Check the trigger
 
