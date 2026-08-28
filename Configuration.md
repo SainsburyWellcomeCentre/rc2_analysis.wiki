@@ -76,8 +76,4 @@ One row per RC2 session. Path is set by `experiment_list_csv` above.
 | `git_commit` | SHA1 of the RC2 acquisition commit (reference only) |
 | `discard` | Whether to discard the experiment |
 
-> [!IMPORTANT]
-> The column is `np_probe_type`, **not** `probe_type` (its older name). The install script writes
-> the correct header when it creates the file — but if you pointed it at an existing CSV, it was
-> left untouched, so check the header yourself. A renamed column fails at the very first pipeline
-> step (`move_raw_to_local`).
+
