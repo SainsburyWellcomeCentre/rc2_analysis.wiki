@@ -9,7 +9,7 @@ Reference page — what each setting means, not a setup checklist.
 
 ## path_config.m
 
-### Code & repos
+#### Code & repos
 
 | Entry | What it points to |
 |---|---|
@@ -51,12 +51,6 @@ Reference page — what each setting means, not a setup checklist.
 | `si_np2_python_exe` | `python.exe` of the `spikeinterface` conda env (SpikeInterface + KS4 + Bombcell) |
 | `runningmouse_python_exe` | `python.exe` of the runningmouse env |
 | `runningmouse_main_script` | runningmouse entry point (`difference_video/main.py`) |
-
-> [!NOTE]
-> Older docs list six `ecephys_*` entries (`ecephys_scripts_dir`, `ecephys_template`,
-> `ecephys_python_exe` and their `_np2_` variants). Those are gone — `ecephys_spike_sorting` was
-> replaced by the SpikeInterface pipeline, and the three `si_np2_*` entries above are their
-> equivalent.
 
 ---
 
