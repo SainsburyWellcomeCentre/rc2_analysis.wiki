@@ -5,4 +5,4 @@
 - [Configuration](Configuration)
 - [Usage](Usage)
 - [Bombcell curation](Bombcell-curation)
-- [Cross-session matching](Cross-session matching)
+- [Cross session matching](Cross session matching)
