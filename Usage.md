@@ -1,4 +1,4 @@
-# Usage — running the pipeline
+# Running the pipeline
 
 Day-to-day pipeline work: sorting, curation, quality control, formatting and analysis.
 
