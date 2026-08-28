@@ -1,4 +1,4 @@
-# Cross-session unit tracking (UnitMatch)
+# Unit tracking (UnitMatch)
 
 Track the same units across several recordings of one animal, for chronic experiments. Optional
 and independent from sorting.
