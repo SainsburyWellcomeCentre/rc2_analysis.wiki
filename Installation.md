@@ -12,21 +12,18 @@ Every step below was verified against the actual code, on 2026-08-14 (only on Al
   No table = no driver = the script silently installs CPU-only. Get it from
   [nvidia.com](https://www.nvidia.com/Download/index.aspx).
 
-## 0b. Software prerequisites — must already be on the machine
+## 0b. Software prerequisites
 
-`install_pipeline.sh` automates almost everything (see Step 2), but it is not a bootstrapper —
-these three tools must already be installed and on `PATH` before you run it, or it will fail
-partway through:
+`install_pipeline.sh` installs almost everything, but not these two — they must already be on
+`PATH` or the script fails partway through:
 
-| Tool | Why the script needs it | Get it |
-|---|---|---|
-| **Git Bash** | The script is a bash script (`.sh`) — it must be run from Git Bash, not `cmd.exe`, PowerShell, or the Anaconda Prompt | [git-scm.com/downloads](https://git-scm.com/downloads) (includes `git` itself) |
-| **Git** | Used for every clone (`rc2_analysis`, `npy-matlab`, `spikes`, `runningmouse`, `UnitMatch`) | Bundled with Git Bash above |
-| **conda** (Miniconda or Anaconda) | The script *creates* conda environments and installs into them, but does not install conda itself | [docs.conda.io/en/latest/miniconda.html](https://docs.conda.io/en/latest/miniconda.html) |
+- **[Git Bash](https://git-scm.com/downloads)** (includes Git) — the script is a `.sh`, so run it
+  from Git Bash, not `cmd.exe` or PowerShell.
+- **[Miniconda or Anaconda](https://docs.conda.io/en/latest/miniconda.html)** — the script creates
+  conda environments but can't install conda itself.
 
-Everything else — Python itself, CUDA, SpikeInterface, Kilosort 4, PyTorch, `runningmouse`,
-UnitMatchPy, `npy-matlab`/`spikes` — is installed *by* the script; you don't need any of it
-beforehand. MATLAB is the one major exception, and stays fully manual (Step 3).
+Everything else — Python, CUDA, SpikeInterface, Kilosort 4, PyTorch, `runningmouse`, UnitMatchPy,
+`npy-matlab`/`spikes` — is installed by the script. MATLAB is the exception: fully manual (Step 3).
 
 ## 1. Clone the repo
 
@@ -57,9 +54,7 @@ It will:
 - Install `UnitMatchPy` and clone `UnitMatch` (cross-session unit tracking).
 - Write `path_config.m` with every path filled in automatically.
 
-Useful flags: `--skip-cuda`, `--skip-clone`, `--skip-runningmouse`, `--skip-unitmatch`,
-`--torch-cuda <cu118|cu121|cu124|cpu>`, `--non-interactive`. Run `./install_pipeline.sh --help`
-for the full list.
+Run `./install_pipeline.sh --help` for the full list of useful flags.
 
 > [!CAUTION]
 > When answering the script's prompts, press **Enter** to accept a default rather than retyping it.
@@ -83,30 +78,21 @@ C:\my_project\
         └── formatted_data\
 ```
 
-Raw data is **not** under `C:\my_project` — it defaults to the shared drive:
+Raw data is **not** under `C:\my_project` — it defaults to the shared drive `Z:\mvelez\`:
+`mateoData_probe`, `mateoData_cameras`, `mateoData_rc2`, `mateoData_mc`.
 
-| Prompt | Default |
-|---|---|
-| Raw probe data | `Z:\mvelez\mateoData_probe` |
-| Raw camera data | `Z:\mvelez\mateoData_cameras` |
-| Raw RC2 NIDAQ data | `Z:\mvelez\mateoData_rc2` |
-| Motion Clouds root | `Z:\mvelez\mateoData_mc` |
+## 3. Install MATLAB manually
 
-## 3. Install MATLAB (manual — not automated)
+MathWorks requires a license and a GUI install, so this step can't be scripted. Install MATLAB
+(R2021a+ should work) with these 5 toolboxes:
 
-MathWorks requires a license and GUI install, so this step can't be scripted. Install MATLAB
-(R2021a+ should work) with these **5 required toolboxes** (verified by grepping
-actual usage in `lib/` and `scripts/`, not assumed):
+- Signal Processing
+- Statistics and Machine Learning
+- Image Processing
+- Parallel Computing
+- Optimization
 
-| Toolbox | Why |
-|---|---|
-| Signal Processing | `bandpower`, filtering (HF power profile) |
-| Statistics and Machine Learning | `prctile`, `fitlm`, `ttest`, `anova1` — throughout tuning/plotting |
-| Image Processing | `imgaussfilt`, `imresize`, `regionprops` — receptive-field scripts |
-| Parallel Computing | `parfor`/`parpool` — GLM analysis, tuning-curve fitting |
-| Optimization | `lsqcurvefit`, `optimoptions` — `AsymmetricGaussianFit.m`, `ModelSelectionTuning.m` |
-
-Check installed toolboxes with `ver` in the MATLAB command window.
+Check what you already have with `ver` in the MATLAB command window.
 
 ## 4. Finish configuration
 
@@ -115,27 +101,7 @@ Check installed toolboxes with `ver` in the MATLAB command window.
    ```matlab
    >> setup_paths
    ```
-3. Fill in the experiment list CSV if new file:
- 
-Each RC2 session has a row in the .csv. The details that need to be inserted are:
-
-animal_id: ID of the animal used for the session.
-
-probe_id: ID of the probe recording linked to the RC2 session (of form
-
-<probe_id> = <animal_id>_<session_suffix1>_<session_suffix2>_...
-
-session_id: ID of the RC2 session (of form <session_id> = <animal_id>_<session_suffix>_001)
-
-protocol: The protocol used for the session (e.g. mismatch_nov20 or sparse_noise)
-
-experiment_group: Each probe recording is part of an 'experiment group' which is used when determining which probe IDs to load during analysis
-
-probe_type: Type of probe used (only '24' available with this pipeline)
-
-git_commit: SHA1 of the git commit used for the RC2 acquisition (only for reference)
-
-discard: Whether we are discarding the experiment
+3. Fill in the experiment list CSV — see [Configuration](Configuration) for the columns.
 
 ## End-to-end test
 
@@ -154,7 +120,7 @@ than starting over from scratch.
 
 ---
 
-*This guide was built by verifying every step against the actual source code (Python imports,
-`path_config.m`, `RC2Analysis.m`, `CameraProcessingHelper.m`, `setup_paths.m`) rather than
-copying existing documentation. For day-to-day pipeline usage (curation, formatting, analysis)
-once installed, see [README.md](README.md).*
+Once installed:
+- [Usage](Usage) — day-to-day pipeline work (curation, formatting, analysis).
+- [Configuration](Configuration) — what each `path_config.m` path means, and how to fill in the
+  experiment list CSV.
