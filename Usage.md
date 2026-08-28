@@ -2,16 +2,18 @@
 
 Day-to-day pipeline work: sorting, curation, quality control, formatting and analysis.
 
-Before starting, make sure [Installation](Installation) is done and `setup_paths` has been run
-once from the repo root in MATLAB. See [Configuration](Configuration) for what each path means
-and how to fill in the experiment list.
+Assumes [Installation](Installation) is done, and that your sessions are already filled into the
+`experiment_list_csv` (path set in `path_config.m`). See [Configuration](Configuration) for what
+each path means and how to fill in that CSV.
 
 ---
 
-### 0. Add the session to the experiment list
+### 0. Set up the MATLAB path
 
-Add one row per session to `experiment_list_csv` (path set in `path_config.m`) — see
-[Configuration](Configuration) for the columns.
+
+```matlab
+>> setup_paths
+```
 
 ### 1. Create the controller object
 
