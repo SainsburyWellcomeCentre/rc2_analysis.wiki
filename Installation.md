@@ -1,15 +1,16 @@
 # rc2_analysis — Installation guide for a new machine
 
-Every step below was verified against the actual code (not just the old README), on 2026-08-14.
+Every step below was verified against the actual code, on 2026-08-14 (only on Alexia-pipeline for now).
 
 ---
 
 ## 0. Hardware prerequisites
 
-- Windows 10 (tested). An NVIDIA GPU is strongly recommended (Kilosort4 runs ~10x slower on CPU only).
-- Identify your GPU (right-click desktop → Display settings → Advanced display) and check which
-  CUDA version(s) it supports on the [NVIDIA table](https://developer.nvidia.com/cuda-gpus) — the
-  install script uses this to auto-select a matching CUDA/PyTorch build.
+- Windows 10 (tested). 
+- An NVIDIA GPU is strongly recommended (Kilosort4 runs ~10x slower on CPU only).
+- **Run `nvidia-smi` in Git Bash.** The script needs the NVIDIA *driver* to detect your GPU.
+  No table = no driver = the script silently installs CPU-only. Get it from
+  [nvidia.com](https://www.nvidia.com/Download/index.aspx).
 
 ## 0b. Software prerequisites — must already be on the machine
 
@@ -27,16 +28,11 @@ Everything else — Python itself, CUDA, SpikeInterface, Kilosort 4, PyTorch, `r
 UnitMatchPy, `npy-matlab`/`spikes` — is installed *by* the script; you don't need any of it
 beforehand. MATLAB is the one major exception, and stays fully manual (Step 3).
 
-> [!TIP]
-> After installing Miniconda, make sure a fresh Git Bash window can actually run `conda --version`
-> before starting Step 2 — the Miniconda installer's "Add to PATH" option is often left unchecked,
-> which is exactly the `conda: command not found` case covered in Step 2's tip box below.
-
 ## 1. Clone the repo
 
 ```bash
-mkdir C:\SWC
-cd C:\SWC
+mkdir C:\my_project
+cd C:\my_project
 git clone -b alexia-pipeline https://github.com/SainsburyWellcomeCentre/rc2_analysis
 cd rc2_analysis
 ```
@@ -65,29 +61,41 @@ Useful flags: `--skip-cuda`, `--skip-clone`, `--skip-runningmouse`, `--skip-unit
 `--torch-cuda <cu118|cu121|cu124|cpu>`, `--non-interactive`. Run `./install_pipeline.sh --help`
 for the full list.
 
-> [!IMPORTANT]
-> **CUDA needs Administrator.** If you're not running Git Bash as Administrator, the CUDA
-> install step will fail with a permission error — the rest of the script still completes.
-> Rerun with `--skip-cuda`, then either install CUDA manually from
-> [developer.nvidia.com/cuda-downloads](https://developer.nvidia.com/cuda-downloads), or reopen
-> Git Bash **as Administrator** and rerun `./install_pipeline.sh --skip-clone` (the other steps
-> are idempotent and safe to rerun).
-
-> [!TIP]
-> **`conda: command not found`?** If conda is installed but Git Bash can't find it even after
-> adding it to `~/.bashrc`, that only affects *new* shells — open a fresh Git Bash window (or run
-> `source ~/.bashrc`) before rerunning the script. The script itself also searches common install
-> locations (`~/miniconda3`, `~/anaconda3`, etc.) as a fallback.
-
 > [!CAUTION]
-> When answering the script's prompts, press **Enter** to accept a default rather than retyping
-> it — retyping is easy to fumble (stray `[`/`]` characters left over from the displayed default
-> will end up literally in the path and create a wrongly-named folder).
+> When answering the script's prompts, press **Enter** to accept a default rather than retyping it.
+
+Accepting every default gives you this layout (`C:\my_project` = the folder you picked in Step 1):
+
+```
+C:\my_project\
+├── rc2_analysis\              # this repo (cloned in Step 1)
+├── helpers\                   # external repos, cloned by the script
+│   ├── npy-matlab\
+│   ├── spikes\
+│   ├── runningmouse\
+│   └── UnitMatch\
+└── data\
+    ├── experiment_list.csv     # created here unless you pointed to an existing one 
+    ├── figures\
+    └── processed_data\
+        ├── probe\             # Kilosort4 / Bombcell output
+        ├── cameras\           # motion energy
+        └── formatted_data\
+```
+
+Raw data is **not** under `C:\my_project` — it defaults to the shared drive:
+
+| Prompt | Default |
+|---|---|
+| Raw probe data | `Z:\mvelez\mateoData_probe` |
+| Raw camera data | `Z:\mvelez\mateoData_cameras` |
+| Raw RC2 NIDAQ data | `Z:\mvelez\mateoData_rc2` |
+| Motion Clouds root | `Z:\mvelez\mateoData_mc` |
 
 ## 3. Install MATLAB (manual — not automated)
 
 MathWorks requires a license and GUI install, so this step can't be scripted. Install MATLAB
-(R2025b tested; R2021a+ should work) with these **5 required toolboxes** (verified by grepping
+(R2021a+ should work) with these **5 required toolboxes** (verified by grepping
 actual usage in `lib/` and `scripts/`, not assumed):
 
 | Toolbox | Why |
@@ -98,29 +106,36 @@ actual usage in `lib/` and `scripts/`, not assumed):
 | Parallel Computing | `parfor`/`parpool` — GLM analysis, tuning-curve fitting |
 | Optimization | `lsqcurvefit`, `optimoptions` — `AsymmetricGaussianFit.m`, `ModelSelectionTuning.m` |
 
-Curve Fitting Toolbox is **no longer required** (no `fit()`/`fittype()` calls anywhere in the
-code — curve fitting uses `lsqcurvefit`, Optimization Toolbox, instead).
-
 Check installed toolboxes with `ver` in the MATLAB command window.
-
-> No more Visual Studio, MATLAB Kilosort repo, `mexGPUall`, or MATLAB Engine for Python — MATLAB
-> no longer compiles anything; the GPU is used on the Python side (Kilosort4/PyTorch).
 
 ## 4. Finish configuration
 
-1. `path_config.m` was already written by the script — spot-check it, especially any path you
-   typed with a stray `[`/`]` character during the prompts.
+1. `path_config.m` was already written by the script — spot-check it.
 2. Run `setup_paths.m` from MATLAB, from the repo root:
    ```matlab
    >> setup_paths
    ```
-3. Fill in the experiment list CSV (the script already created it with the correct header):
-   ```
-   animal_id, date, probe_id, session_id, protocol, experiment_group, np_probe_type, git_commit, discard
-   ```
-   The probe-type column is named `np_probe_type`, not `probe_type` — a differently-named column
-   breaks `get_probe_type_from_experimentlist`, used from the very first pipeline step
-   (`move_raw_to_local`).
+3. Fill in the experiment list CSV if new file:
+ 
+Each RC2 session has a row in the .csv. The details that need to be inserted are:
+
+animal_id: ID of the animal used for the session.
+
+probe_id: ID of the probe recording linked to the RC2 session (of form
+
+<probe_id> = <animal_id>_<session_suffix1>_<session_suffix2>_...
+
+session_id: ID of the RC2 session (of form <session_id> = <animal_id>_<session_suffix>_001)
+
+protocol: The protocol used for the session (e.g. mismatch_nov20 or sparse_noise)
+
+experiment_group: Each probe recording is part of an 'experiment group' which is used when determining which probe IDs to load during analysis
+
+probe_type: Type of probe used (only '24' available with this pipeline)
+
+git_commit: SHA1 of the git commit used for the RC2 acquisition (only for reference)
+
+discard: Whether we are discarding the experiment
 
 ## End-to-end test
 
