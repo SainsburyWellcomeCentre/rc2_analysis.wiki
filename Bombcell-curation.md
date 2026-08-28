@@ -1,10 +1,23 @@
 # Automatic curation — thresholds and tuning
 
-Bombcell labels every unit automatically during sorting (good / mua / noise / non-soma). The
-defaults work for most recordings — see [Running the pipeline](Usage) step 3 for the normal flow.
+Bombcell labels every unit automatically during sorting (good / mua / noise / non-soma), and
+`selected_clusters.txt` is generated from those labels — see [Running the pipeline](Usage) step 3
+for the normal flow.
 
-This page is for when they don't: which thresholds exist, what each one means, and how to change
-them.
+**The defaults are a starting point, not a setting you inherit.** They were calibrated on generic
+cortical and hippocampal recordings. Neurons in other regions have waveform shapes those
+thresholds never accounted for, and a mismatch doesn't announce itself: you get a plausible
+number of `good` units and no warning that a whole class of real cells was silently binned as
+noise. Look at the diagnostic plots for every new region or preparation before trusting the
+labels.
+
+**The clearest example — cerebellum.** Purkinje complex spikes carry several positive peaks, so
+they fail the default `num_positive_peaks` threshold and are labelled noise. Relax it, or review
+those units by hand ([Bombcell wiki](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#number-of-waveform-peaks)).
+
+Nothing there is specific to the cerebellum — any region whose waveforms differ from the
+calibration set fails the same silent way.
+
 
 ---
 
