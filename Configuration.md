@@ -1,5 +1,3 @@
-# Configuration
-
 Reference page — what each setting means, not a setup checklist.
 
 - **`path_config.m`** is written entirely by the install script. Nothing to fill in by hand: use
