@@ -18,7 +18,7 @@ Reference page — what each setting means, not a setup checklist.
 | `spikes_dir` | Local clone of [spikes](https://github.com/cortex-lab/spikes) |
 | `unitmatch_repo_dir` | Local clone of [UnitMatch](https://github.com/EnnyvanBeest/UnitMatch), used by `RC2Preprocess.match_sessions` for cross-session unit tracking |
 
-### Raw data (read-only, usually on ceph `Z:`)
+#### Raw data (read-only, usually on ceph `Z:`)
 
 | Entry | Layout underneath it |
 |---|---|
@@ -27,7 +27,7 @@ Reference page — what each setting means, not a setup checklist.
 | `raw_rc2_dir` | `<animal_id>\<animal_id>\<animal_id>_<session_suffix>_001.bin` (NIDAQ) |
 | `motion_clouds_root` | Motion Clouds stimulus files — only used if you run that protocol |
 
-### Outputs
+#### Outputs
 
 | Entry | What goes there |
 |---|---|
@@ -42,7 +42,7 @@ Reference page — what each setting means, not a setup checklist.
 > `fast` and `slow` may point at the same folder if you don't need the split — the pipeline
 > doesn't require them to differ.
 
-### Sorting pipeline (SpikeInterface / Kilosort 4)
+#### Sorting pipeline (SpikeInterface / Kilosort 4)
 
 | Entry | What it points to |
 |---|---|
