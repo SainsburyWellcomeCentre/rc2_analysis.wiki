@@ -95,8 +95,7 @@ spot the cerebellar case below.
 ## Where to edit the thresholds
 
 In the `bombcell_thresholds` dictionary, in the **"User input"** section near the top of
-[lib/np2/sorting/spikeGLX_pipeline_np2.py](lib/np2/sorting/spikeGLX_pipeline_np2.py). Edit the
-template there, **not** the generated per-session script (see the note at the top of that file).
+[lib/np2/sorting/spikeGLX_pipeline_np2.py](lib/np2/sorting/spikeGLX_pipeline_np2.py). 
 
 Then re-run just the labelling — no re-sorting, no SortingAnalyzer rebuild:
 
