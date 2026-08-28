@@ -1,4 +1,4 @@
-# rc2_analysis — Installation guide for a new machine
+# rc2_analysis installation guide for a new machine
 
 Every step below was verified against the actual code, on 2026-08-14 (only on Alexia-pipeline for now).
 
