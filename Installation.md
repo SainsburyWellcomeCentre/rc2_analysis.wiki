@@ -91,6 +91,7 @@ MathWorks requires a license and a GUI install, so this step can't be scripted. 
 - Image Processing
 - Parallel Computing
 - Optimization
+- Curve Fitting 
 
 Check what you already have with `ver` in the MATLAB command window.
 
