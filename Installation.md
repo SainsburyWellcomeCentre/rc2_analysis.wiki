@@ -84,7 +84,7 @@ Raw data is **not** under `C:\my_project` — it defaults to the shared drive `Z
 ## 3. Install MATLAB manually
 
 MathWorks requires a license and a GUI install, so this step can't be scripted. Install MATLAB
-(R2021a+ should work) with these 5 toolboxes:
+(R2021a+ should work) with these 6 toolboxes:
 
 - Signal Processing
 - Statistics and Machine Learning
