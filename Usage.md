@@ -95,6 +95,7 @@ a. Open the results in **Phy**:
 
 ```bash
 conda activate spikeinterface
+D:
 cd <ks4_dir>\phy
 phy template-gui params.py
 ```
