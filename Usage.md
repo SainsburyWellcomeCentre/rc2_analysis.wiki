@@ -116,6 +116,25 @@ cd <ks4_dir>\bombcell
 python -c "import pandas as pd; l=pd.read_csv('unit_labels.csv',index_col=0); m=pd.read_csv('all_metrics.csv',index_col=0); x=m.loc[l.index[l.failed_thresholds=='mua: rp_contamination'], ['num_spikes','firing_rate','rp_violations','rp_contamination','isi_violations_count','isi_violations_ratio','snr']]; print(x.sort_values('rp_violations').head(20).round(3).to_string())"
 ```
 
+d. If you absolutely need to merge clusters:
+
+Back up before opening Phy. Copy spike_clusters.npy, cluster_groups.csv, csv\, bombcell\, phy\spike_clusters.npy and phy\cluster_group.tsv from <ks4_dir> into <ks4_dir>\premerge_backup\.
+
+In Phy: merge only (no splits), press Ctrl+S, then close Phy.
+Run the script (about 3 h):
+
+```bash
+conda activate spikeinterface
+python C:\Users\mateo\Documents\MATLAB\SWC1\rc2_analysis\lib\np2\sorting\apply_phy_merges.py "<ks4_dir>"
+```
+
+Check that it ends with Done.
+
+
+```matlab
+ctl.create_check_clusters_csv(<probe_id>);
+```
+
 Edit the **`keep`** column of `clusters_to_check.csv` (`1` to force a cluster in, `0` to force it
 out), then regenerate `selected_clusters.txt` from your edits:
 
