@@ -125,7 +125,7 @@ Run the script:
 
 ```bash
 conda activate spikeinterface
-python C:\Users\mateo\Documents\MATLAB\SWC1\rc2_analysis\lib\np2\sorting\apply_phy_merges.py "<ks4_dir>"
+python <path_to>\apply_phy_merges.py "<ks4_dir>"
 ```
 
 Check that it ends with Done.
