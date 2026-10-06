@@ -121,7 +121,7 @@ d. If you absolutely need to merge clusters:
 Back up before opening Phy. Copy spike_clusters.npy, cluster_groups.csv, csv\, bombcell\, phy\spike_clusters.npy and phy\cluster_group.tsv from <ks4_dir> into <ks4_dir>\premerge_backup\.
 
 In Phy: merge only (no splits), press Ctrl+S, then close Phy.
-Run the script (about 3 h):
+Run the script:
 
 ```bash
 conda activate spikeinterface
