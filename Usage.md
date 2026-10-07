@@ -91,14 +91,20 @@ After changing a threshold, re-run just the labelling (no re-sorting):
 
 **Only then, if a few individual clusters still disagree**, inspect and override them by hand.
 
-a. Open the results in **Phy**:
+a. Manual curation in SpikeInterface-GUI:
 
 ```bash
 conda activate spikeinterface
-D:
-cd <ks4_dir>\phy
-phy template-gui params.py
+python <rc2_analysis>\lib\np2\sorting\sigui_curate.py "<ks4_dir>"
 ```
+
+Curate, then press Save in analyzer. Then apply (~3 h):
+
+```bash
+python <rc2_analysis>\lib\np2\sorting\apply_curation.py "<ks4_dir>"
+```
+
+This backs up everything it overwrites to curation_backup_<timestamp>\ and updates the analyzer, Bombcell outputs, .csv and .npy files. 
 
 b. Or plot cluster information in MATLAB:
 
@@ -107,7 +113,16 @@ b. Or plot cluster information in MATLAB:
 >> cluster_info.plot(<cluster_id>);   % <cluster_id> is an integer, not a string
 ```
 
-c. Particularly check mua clusters with low rp_violations:
+c. Or open the results in **Phy**:
+
+```bash
+conda activate spikeinterface
+D:
+cd <ks4_dir>\phy
+phy template-gui params.py
+```
+
+**Particularly check mua clusters with low rp_violations:**
 
 ```bash
 conda activate spikeinterface
@@ -116,20 +131,7 @@ cd <ks4_dir>\bombcell
 python -c "import pandas as pd; l=pd.read_csv('unit_labels.csv',index_col=0); m=pd.read_csv('all_metrics.csv',index_col=0); x=m.loc[l.index[l.failed_thresholds=='mua: rp_contamination'], ['num_spikes','firing_rate','rp_violations','rp_contamination','isi_violations_count','isi_violations_ratio','snr']]; print(x.sort_values('rp_violations').head(20).round(3).to_string())"
 ```
 
-d. If you absolutely need to merge clusters:
-
-Back up before opening Phy. Copy spike_clusters.npy, cluster_groups.csv, csv\, bombcell\, phy\spike_clusters.npy and phy\cluster_group.tsv from <ks4_dir> into <ks4_dir>\premerge_backup\.
-
-In Phy: merge only (no splits), press Ctrl+S, then close Phy.
-Run the script:
-
-```bash
-conda activate spikeinterface
-python <path_to>\apply_phy_merges.py "<ks4_dir>"
-```
-
-Check that it ends with Done.
-
+Once happy with curation, run:
 
 ```matlab
 ctl.create_check_clusters_csv(<probe_id>);
