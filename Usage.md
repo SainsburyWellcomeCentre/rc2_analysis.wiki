@@ -91,7 +91,7 @@ After changing a threshold, re-run just the labelling (no re-sorting):
 
 **Only then, if a few individual clusters still disagree**, inspect and override them by hand.
 
-a. Manual curation in SpikeInterface-GUI:
+a. Manual curation in SpikeInterface-GUI (you need to install spikeinterface-GUI in your environment):
 
 ```bash
 conda activate spikeinterface
