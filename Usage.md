@@ -98,7 +98,7 @@ conda activate spikeinterface
 python <rc2_analysis>\lib\np2\sorting\sigui_curate.py "<ks4_dir>"
 ```
 
-Curate, then press Save in analyzer. Then apply (~3 h):
+Curate, then press Save in analyzer. Then apply:
 
 ```bash
 python <rc2_analysis>\lib\np2\sorting\apply_curation.py "<ks4_dir>"
