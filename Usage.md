@@ -98,7 +98,7 @@ conda activate spikeinterface
 python <rc2_analysis>\lib\np2\sorting\sigui_curate.py "<ks4_dir>"
 ```
 
-Check for mergers and include **clusters with low rp_violations**.  To find these, run:
+Check clusters and include **clusters with low rp_violations**.  To find these, run:
 
 ```bash
 conda activate spikeinterface
