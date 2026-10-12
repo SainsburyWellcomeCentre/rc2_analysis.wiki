@@ -122,7 +122,16 @@ cd <ks4_dir>\phy
 phy template-gui params.py
 ```
 
-**Particularly check mua clusters with low rp_violations:**
+Once happy with curation, run:
+
+```matlab
+ctl.create_check_clusters_csv(<probe_id>);
+```
+
+
+
+Edit the **`keep`** column of `clusters_to_check.csv` (`1` to force a cluster in, `0` to force it
+out).  **Particularly check mua clusters with low rp_violations:**
 
 ```bash
 conda activate spikeinterface
@@ -131,14 +140,7 @@ cd <ks4_dir>\bombcell
 python -c "import pandas as pd; l=pd.read_csv('unit_labels.csv',index_col=0); m=pd.read_csv('all_metrics.csv',index_col=0); x=m.loc[l.index[l.failed_thresholds=='mua: rp_contamination'], ['num_spikes','firing_rate','rp_violations','rp_contamination','isi_violations_count','isi_violations_ratio','snr']]; print(x.sort_values('rp_violations').head(20).round(3).to_string())"
 ```
 
-Once happy with curation, run:
-
-```matlab
-ctl.create_check_clusters_csv(<probe_id>);
-```
-
-Edit the **`keep`** column of `clusters_to_check.csv` (`1` to force a cluster in, `0` to force it
-out), then regenerate `selected_clusters.txt` from your edits:
+Then regenerate `selected_clusters.txt` from your edits:
 
 ```matlab
 >> ctl.create_selected_clusters_txt(<probe_id>);
