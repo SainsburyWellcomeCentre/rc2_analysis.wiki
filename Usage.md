@@ -98,7 +98,16 @@ conda activate spikeinterface
 python <rc2_analysis>\lib\np2\sorting\sigui_curate.py "<ks4_dir>"
 ```
 
-Curate, then press Save in analyzer. Then apply:
+Check for mergers and include **clusters with low rp_violations**.  To find these, run:
+
+```bash
+conda activate spikeinterface
+D:
+cd <ks4_dir>\bombcell
+python -c "import pandas as pd; l=pd.read_csv('unit_labels.csv',index_col=0); m=pd.read_csv('all_metrics.csv',index_col=0); x=m.loc[l.index[l.failed_thresholds=='mua: rp_contamination'], ['num_spikes','firing_rate','rp_violations','rp_contamination','isi_violations_count','isi_violations_ratio','snr']]; print(x.sort_values('rp_violations').head(20).round(3).to_string())"
+```
+
+Curate, press Save in analyzer. Then apply:
 
 ```bash
 python <rc2_analysis>\lib\np2\sorting\apply_curation.py "<ks4_dir>"
@@ -106,7 +115,7 @@ python <rc2_analysis>\lib\np2\sorting\apply_curation.py "<ks4_dir>"
 
 This backs up everything it overwrites to curation_backup_<timestamp>\ and updates the analyzer, Bombcell outputs, .csv and .npy files. 
 
-b. Or plot cluster information in MATLAB:
+b. Alternatively, plot cluster information in MATLAB:
 
 ```matlab
 >> cluster_info = ctl.cluster_info(<probe_id>);
@@ -128,17 +137,8 @@ Once happy with curation, run:
 ctl.create_check_clusters_csv(<probe_id>);
 ```
 
-
-
-Edit the **`keep`** column of `clusters_to_check.csv` (`1` to force a cluster in, `0` to force it
-out).  **Particularly check mua clusters with low rp_violations:**
-
-```bash
-conda activate spikeinterface
-D:
-cd <ks4_dir>\bombcell
-python -c "import pandas as pd; l=pd.read_csv('unit_labels.csv',index_col=0); m=pd.read_csv('all_metrics.csv',index_col=0); x=m.loc[l.index[l.failed_thresholds=='mua: rp_contamination'], ['num_spikes','firing_rate','rp_violations','rp_contamination','isi_violations_count','isi_violations_ratio','snr']]; print(x.sort_values('rp_violations').head(20).round(3).to_string())"
-```
+Check again all clusters in spikeinterface-GUI and edit the **`keep`** column of `clusters_to_check.csv` (`1` to force a cluster in, `0` to force it
+out).
 
 Then regenerate `selected_clusters.txt` from your edits:
 
