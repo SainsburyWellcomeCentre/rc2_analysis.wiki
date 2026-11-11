@@ -27,7 +27,7 @@ each path means and how to fill in that CSV.
 >> ctl.preprocess_step_1(<probe_id>);
 ```
 
-where `<probe_id>` is e.g. `'CAA-1115688_rec1_rec2'`. This runs seven steps in order:
+where `<probe_id>` is e.g. `'CAA-1115688_rec1_rec2'`. This runs eight steps in order:
 
 1. `move_raw_to_local` — copy raw data from storage to the fast (SSD) drive.
 2. `patch_meta_NP2013` — patch the SpikeGLX meta file where needed.
@@ -38,6 +38,7 @@ where `<probe_id>` is e.g. `'CAA-1115688_rec1_rec2'`. This runs seven steps in o
 5. `create_trigger_file` — extract the probe sync/trigger channel.
 6. `create_driftmap` — build the driftmap.
 7. `process_camera_data` — compute camera motion energy.
+8. `process_pupil_data` — compute pupil diameter and position from the DeepLabCut eye tracking.
 
 To resume part-way (e.g. after fixing something), use `run_from_step`, which always runs from the
 chosen step **to the end**:
@@ -69,12 +70,13 @@ for the full output description.
 ### 3. Check the clusters
 
 Nothing to run here: step 2 already labelled every unit with Bombcell
-(good / mua / noise / non-soma) and wrote both files into `<ks4_dir>`:
+(good / mua / noise / non-soma), and its `create_check_clusters_csv` step wrote two files from
+those labels:
 
-- `clusters_to_check.csv` — one row per cluster (`cluster_id`, `bombcell_group`,
+- `<ks4_dir>\csv\clusters_to_check.csv` — one row per cluster (`cluster_id`, `bombcell_group`,
   `is_non_somatic`, `keep_pipeline`, `keep`)
-- `selected_clusters.txt` — the units kept, derived from the `keep` column (Bombcell `good`,
-  somatic)
+- `<ks4_dir>\selected_clusters.txt` — the units kept, derived from the `keep` column (Bombcell
+  `good`, somatic)
 
 **Check the thresholds fit your data before trusting those labels.** Bombcell's defaults were
 calibrated on cortical/hippocampal recordings; a region with atypical waveforms (cerebellum in
@@ -115,6 +117,11 @@ python <rc2_analysis>\lib\np2\sorting\apply_curation.py "<ks4_dir>"
 
 This backs up everything it overwrites to curation_backup_<timestamp>\ and updates the analyzer, Bombcell outputs, .csv and .npy files. 
 
+> [!WARNING]
+> Once a session is curated this way, don't re-run its sorting from any `start_step`, `'bombcell'`
+> included. Every sorting run copies the uncurated Kilosort 4 output back over the `.npy` files in
+> `<ks4_dir>`, which undoes the curation. The docstring of `apply_curation.py` says the same.
+
 b. Alternatively, plot cluster information in MATLAB:
 
 ```matlab
@@ -122,7 +129,8 @@ b. Alternatively, plot cluster information in MATLAB:
 >> cluster_info.plot(<cluster_id>);   % <cluster_id> is an integer, not a string
 ```
 
-c. Or open the results in **Phy**:
+c. Or open the results in **Phy**. `apply_curation.py` does not update `phy/`, so it is out of
+date after a curation:
 
 ```bash
 conda activate spikeinterface
@@ -137,7 +145,7 @@ Once happy with curation, run:
 ctl.create_check_clusters_csv(<probe_id>);
 ```
 
-Check again all clusters in spikeinterface-GUI and edit the **`keep`** column of `clusters_to_check.csv` (`1` to force a cluster in, `0` to force it
+Check again all clusters in spikeinterface-GUI and edit the **`keep`** column of `<ks4_dir>\csv\clusters_to_check.csv` (`1` to force a cluster in, `0` to force it
 out).
 
 Then regenerate `selected_clusters.txt` from your edits:
@@ -248,10 +256,11 @@ done.
 partway through sorting specifically -- e.g. re-run SortingAnalyzer + Bombcell without redoing
 Kilosort4 via `run_from_step(probe_id, 'postprocess')`, or, if you only changed a Bombcell
 threshold, skip SortingAnalyzer too via `run_from_step(probe_id, 'bombcell')` (its metrics do not
-depend on Bombcell's thresholds).
+depend on Bombcell's thresholds). Not on a session already curated with `apply_curation.py`: see
+the warning in step 3.
 
-**Run only the sorting step**, without chaining to the later stage-1 steps (trigger, driftmap,
-camera data):
+**Run only the sorting step**, without chaining to the later stage-1 steps (cluster table, trigger,
+driftmap, camera and pupil data):
 
 ```matlab
 >> ctl.run_sorting_from_step(<probe_id>);

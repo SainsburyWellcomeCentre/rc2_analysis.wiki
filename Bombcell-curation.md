@@ -72,7 +72,8 @@ Use the **Plot label** column of the table below to find the panel matching a th
 
 `noise_units_upset.png`, `mua_units_upset.png`, `non_somatic_units_upset.png` — one per category.
 
-A unit fails a category if it fails *any one* of that category's metrics. These plots show **which
+For noise and mua, a unit fails the category if it fails *any one* of its metrics; non-somatic
+uses a compound rule (see [All adjustable thresholds](#all-adjustable-thresholds)). These plots show **which
 metrics actually did the rejecting**: each column is a combination of failed metrics, and the bar
 above it is how many units failed exactly that combination.
 
@@ -103,13 +104,23 @@ Then re-run just the labelling — no re-sorting, no SortingAnalyzer rebuild:
 >> ctl.run_from_step(<probe_id>, 'bombcell');
 ```
 
+> [!WARNING]
+> Not on a session already curated with `apply_curation.py`. Every sorting run, from any
+> `start_step` including `'bombcell'`, copies the uncurated Kilosort 4 output back over the
+> `.npy` files in `<ks4_dir>`, which undoes the curation. See [Running the pipeline](Usage) step 3.
+
 ---
 
 ## All adjustable thresholds
 
 `greater`/`less` are inclusive PASS bounds — a unit passes a metric if
 `greater <= value <= less`, either bound optional. Set a bound to `None` to disable that side.
-A unit fails the category if it fails *any one* of its metrics.
+
+For noise and mua, a unit fails the category if it fails *any one* of its metrics. Non-somatic
+combines its metrics differently (SpikeInterface's `bombcell_label_units`): a unit is non-somatic
+if `peak_before_width` and `trough_width` are **both** narrow **and** `peak_before_to_trough_ratio`
+or `peak_before_to_peak_after_ratio` is large, **or** if `main_peak_to_trough_ratio` alone is
+large.
 
 **Default** is what this pipeline applies. **Plot label** is how the metric appears in
 `metric_histograms.png`. **Bombcell name** is the equivalent in
@@ -132,7 +143,7 @@ for the physiological explanation.
 | noise | `peak_after_to_trough_ratio` | `peak₂/trough` | `less: 0.8` | `maxScndPeakToTroughRatio` | rebound peak must not be too large vs. the trough |
 | noise | `exp_decay` | `spatial decay` | `greater: 0.01, less: 0.1` | `spDecay` / `spatialDecaySlope` | waveform decay across channels must be in this window |
 | mua | `amplitude_median` | `amplitude` | `greater: 30` (µV) | `rawAmplitude` / `minAmplitude` — Bombcell defaults to **40**, different estimator ([see below](#three-metrics-worth-knowing-in-detail)) | minimum median spike amplitude |
-| mua | `snr` | `SNR` | **`greater: 5`** *(SI default: 5)* | `signalToNoiseRatio` / `minSNR` | minimum signal-to-noise ratio |
+| mua | `snr` | `SNR` | **`greater: 4.5`** *(SI default: 5)* | `signalToNoiseRatio` / `minSNR` | minimum signal-to-noise ratio |
 | mua | `amplitude_cutoff` | `spikes missing` | `less: 0.2` | `percentageSpikesMissing_symmetric` ([see below](#three-metrics-worth-knowing-in-detail)) | estimated fraction of missed sub-threshold spikes |
 | mua | `num_spikes` | `# spikes` | `greater: 300` | `nSpikes` / `minNumSpikes` | minimum spike count over the recording |
 | mua | `rp_contamination` | `frac. RPVs` | **`less: 0.15`** *(SI default: 0.1)* | `fractionRPVs_estimatedTauR` ([see below](#three-metrics-worth-knowing-in-detail)) | refractory-period violation rate |

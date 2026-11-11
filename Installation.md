@@ -9,7 +9,7 @@ Every step below was verified against the actual code, on 2026-08-14 (only on Al
 - Windows 10 (tested). 
 - An NVIDIA GPU is strongly recommended (Kilosort4 runs ~10x slower on CPU only).
 - **Run `nvidia-smi` in Git Bash.** The script needs the NVIDIA *driver* to detect your GPU.
-  No table = no driver = the script silently installs CPU-only. Get it from
+  No table = no driver = the script prints a warning and installs CPU-only PyTorch. Get it from
   [nvidia.com](https://www.nvidia.com/Download/index.aspx).
 
 ## 0b. Software prerequisites

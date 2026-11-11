@@ -30,9 +30,13 @@ Options:
 
 | Flag | Default | What it does |
 |---|---|---|
-| `--save-dir DIR` | `<parent of session 1>\unit_match` | Output folder |
+| `--save-dir DIR` | `unit_match\` two levels above session 1's `<ks4_dir>`, i.e. `preprocessed_<probe_id>_g0\unit_match` | Output folder |
 | `--threshold 0.75` | `0.75` | Match-probability threshold |
-| `--unitmatch-repo DIR` | set in `path_config.m` | Clone of `EnnyvanBeest/UnitMatch` |
+| `--unitmatch-repo DIR` | `C:\Users\Lab\SWC\UnitMatch` (hard-coded in `match_sessions.py`) | Clone of `EnnyvanBeest/UnitMatch` |
+
+> [!WARNING]
+> Standalone, pass `--unitmatch-repo` unless your clone is at that exact path. The
+> `unitmatch_repo_dir` in `path_config.m` is only used when you run from MATLAB.
 
 > [!IMPORTANT]
 > With more than 2 sessions, pass them **all in one call** — UnitMatchPy's `assign_unique_id`
@@ -70,7 +74,7 @@ separately, from a machine with a display:
 ```bash
 conda activate spikeinterface
 cd <repo>\lib\np2\matching
-python browse_matches.py <unit_match_save_dir>
+python browse_matches.py <unit_match_save_dir> --unitmatch-repo <UnitMatch clone>
 ```
 
 This opens UnitMatchPy's own GUI on the saved results — per-pair waveform overlay, multi-channel
@@ -97,8 +101,8 @@ UnitMatchPy's own internal channel radius — a denser footprint adds computatio
 DeepUnitMatch still expects hand-built `RawWaveforms/` files. Revisit if that changes upstream.
 
 **The UnitMatch clone** is needed for its source, imported directly rather than via the pip
-package — so a `git pull` there picks up upstream fixes without reinstalling. Its location is
-`unitmatch_repo_dir` in `path_config.m`.
+package — so a `git pull` there picks up upstream fixes without reinstalling. From MATLAB its
+location is `unitmatch_repo_dir` in `path_config.m`; standalone, pass it with `--unitmatch-repo`.
 
 > [!TIP]
 > Before matching, check each session's `ks4_motion.png` (in its `imec0_ks4/`) to see how much
