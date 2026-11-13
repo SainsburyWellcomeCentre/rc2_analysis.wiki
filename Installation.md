@@ -1,6 +1,6 @@
 # rc2_analysis installation guide for a new machine
 
-Every step below was verified against the actual code, on 2026-08-14 (only on Alexia-pipeline for now).
+Every step below was verified against the actual code, on 2026-08-14.
 
 ---
 
@@ -30,7 +30,7 @@ Everything else — Python, CUDA, SpikeInterface, Kilosort 4, PyTorch, `runningm
 ```bash
 mkdir C:\my_project
 cd C:\my_project
-git clone -b alexia-pipeline https://github.com/SainsburyWellcomeCentre/rc2_analysis
+git clone https://github.com/SainsburyWellcomeCentre/rc2_analysis
 cd rc2_analysis
 ```
 

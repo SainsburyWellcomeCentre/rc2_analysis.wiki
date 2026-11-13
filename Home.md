@@ -6,11 +6,6 @@ side, with MATLAB helpers for formatting, quality control and visualisation.
 
 This wiki walks you through using it, from a bare machine to formatted data and figures.
 
-> [!IMPORTANT]
-> These pages document the **`alexia-pipeline`** branch. It is not merged into `master` yet — make
-> sure you cloned that branch (`git clone -b alexia-pipeline ...`), or nothing here will match what
-> you have.
-
 ---
 
 ## Where to start
