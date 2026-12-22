@@ -109,13 +109,22 @@ cd <ks4_dir>\bombcell
 python -c "import pandas as pd; l=pd.read_csv('unit_labels.csv',index_col=0); m=pd.read_csv('all_metrics.csv',index_col=0); x=m.loc[l.index[l.failed_thresholds=='mua: rp_contamination'], ['num_spikes','firing_rate','rp_violations','rp_contamination','isi_violations_count','isi_violations_ratio','snr']]; print(x.sort_values('rp_violations').head(20).round(3).to_string())"
 ```
 
-Curate, press Save in analyzer. Then apply:
+Check clusters and include **clusters with low SNR**.  To find these, run:
+
+```bash
+conda activate spikeinterface
+D:
+cd <ks4_dir>\bombcell
+python -c "import pandas as pd; l=pd.read_csv('unit_labels.csv',index_col=0); m=pd.read_csv('all_metrics.csv',index_col=0); x=m.loc[l.index[l.failed_thresholds=='mua: snr'], ['num_spikes','firing_rate','amplitude_median','snr','rp_contamination','isi_violations_ratio','amplitude_cutoff','presence_ratio']]; x['amplitude_median']=x.amplitude_median.abs(); print(x.sort_values('snr',ascending=False).round(3).to_string()); print('ids:', ' '.join(map(str, sorted(x.index))))"
+```
+
+Curate. If you have mergers, press Save in analyzer. Then apply:
 
 ```bash
 python <rc2_analysis>\lib\np2\sorting\apply_curation.py "<ks4_dir>"
 ```
 
-This backs up everything it overwrites to curation_backup_<timestamp>\ and updates the analyzer, Bombcell outputs, .csv and .npy files. 
+This backs up everything with merged clusters.  It overwrites to curation_backup_<timestamp>\ and updates the analyzer, Bombcell outputs, .csv and .npy files. 
 
 > [!WARNING]
 > Once a session is curated this way, don't re-run its sorting from any `start_step`, `'bombcell'`
@@ -139,7 +148,7 @@ cd <ks4_dir>\phy
 phy template-gui params.py
 ```
 
-Once happy with curation, run:
+Once happy with curation, add the merged clusters to the check_clusters_csv by runnning:
 
 ```matlab
 ctl.create_check_clusters_csv(<probe_id>);
